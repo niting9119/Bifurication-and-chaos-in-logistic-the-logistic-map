@@ -2,37 +2,88 @@
   "version": 2.0,
   "questions": [
     {
-      "question": "This is a Sample Question 1?",
+      "question": "What type of equation is the logistic map x_{n+1} = r * x_n * (1 - x_n)?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "A linear differential equation",
+        "b": "A nonlinear discrete-time difference equation",
+        "c": "A partial differential equation",
+        "d": "A linear algebraic equation"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "Differential equations evolve in continuous time, whereas the logistic map steps in discrete iterations n.",
+        "b": "Correct! The x_n * (1 - x_n) term makes it quadratic (nonlinear), and n+1 denotes discrete time steps.",
+        "c": "The logistic map involves only a single discrete index n, not multiple continuous partial derivatives.",
+        "d": "It is a recurrence relation with a quadratic term, not a linear algebraic equation."
       },
-      "correctAnswer": "a",
+      "correctAnswer": "b",
       "difficulty": "beginner"
     },
     {
-      "question": "This is a Sample Question 2?",
+      "question": "For a 1D discrete map x_{n+1} = f(x_n), what condition defines a fixed point x*?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "f(x*) = 0",
+        "b": "f'(x*) = 0",
+        "c": "f(x*) = x*",
+        "d": "f(x*) = 1"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "f(x*) = 0 gives roots of f, not points that remain unchanged under iteration.",
+        "b": "f'(x*) = 0 gives critical points of f, not necessarily fixed points.",
+        "c": "Correct! At a fixed point, applying the map produces the exact same state x*.",
+        "d": "f(x*) = 1 only means the next state equals 1, regardless of x*."
       },
       "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "When is a fixed point x* of a smooth 1D map x_{n+1} = f(x_n) locally linearly stable?",
+      "answers": {
+        "a": "|f'(x*)| < 1",
+        "b": "|f'(x*)| > 1",
+        "c": "f(x*) > 1",
+        "d": "f'(x*) = 2"
+      },
+      "explanations": {
+        "a": "Correct! Small perturbations shrink by approximately |f'(x*)| each step when |f'(x*)| < 1.",
+        "b": "When |f'(x*)| > 1, small perturbations grow and the fixed point is unstable.",
+        "c": "The value of f(x*) itself equals x* at a fixed point and does not determine stability.",
+        "d": "A derivative of 2 implies perturbations double in magnitude each iteration, which is unstable."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "In the logistic map x_{n+1} = r * x_n * (1 - x_n), what is the derivative f'(x)?",
+      "answers": {
+        "a": "r * (1 - x)",
+        "b": "r * (1 - 2x)",
+        "c": "2 * r * x",
+        "d": "1 - 2x"
+      },
+      "explanations": {
+        "a": "This omits the product rule contribution from differentiating (1 - x).",
+        "b": "Correct! Since f(x) = r*x - r*x^2, its derivative is f'(x) = r - 2*r*x = r*(1 - 2x).",
+        "c": "This differentiates only the quadratic term without sign or linear term.",
+        "d": "The growth parameter r multiplies the entire expression."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "If x_0 = 0.5 and r = 2.0 in the logistic map, what is x_1?",
+      "answers": {
+        "a": "0.25",
+        "b": "0.50",
+        "c": "0.75",
+        "d": "1.00"
+      },
+      "explanations": {
+        "a": "0.5 * (1 - 0.5) = 0.25, which must still be multiplied by r = 2.0.",
+        "b": "Correct! x_1 = 2.0 * 0.5 * (1 - 0.5) = 0.50, showing x* = 0.5 is a fixed point for r = 2.",
+        "c": "2.0 * 0.5 * 0.5 equals 0.50, not 0.75.",
+        "d": "The maximum possible value of x*(1 - x) is 0.25, so 2.0 * 0.25 = 0.50."
+      },
+      "correctAnswer": "b",
       "difficulty": "beginner"
     }
   ]

@@ -1,1 +1,1 @@
-## Experiment name
+Bifurcation and Chaos in the Logistic Map

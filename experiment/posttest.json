@@ -2,37 +2,88 @@
   "version": 2.0,
   "questions": [
     {
-      "question": "This is a Sample Question 1?",
+      "question": "For what range of the growth parameter r does the logistic map converge to the extinction fixed point x* = 0 (for x_0 in (0, 1))?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "0 <= r < 1",
+        "b": "1 < r < 3",
+        "c": "3 < r < 3.57",
+        "d": "r > 3.57"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "Correct! Since f'(0) = r, the zero fixed point is stable when 0 <= r < 1.",
+        "b": "For 1 < r < 3, x* = 0 becomes unstable and trajectories converge to (r - 1)/r.",
+        "c": "This range corresponds to period-doubling cycles.",
+        "d": "This is the chaotic regime with periodic windows."
       },
       "correctAnswer": "a",
       "difficulty": "beginner"
     },
     {
-      "question": "This is a Sample Question 2?",
+      "question": "At what value of r does the non-zero fixed point x* = (r - 1)/r lose stability and undergo the first period-doubling bifurcation?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "r = 1.0",
+        "b": "r = 2.0",
+        "c": "r = 3.0",
+        "d": "r = 4.0"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "At r = 1.0, the non-zero fixed point emerges from x = 0 via a transcritical bifurcation.",
+        "b": "At r = 2.0, f'(x*) = 2 - r = 0, so x* = 0.5 is superstable.",
+        "c": "Correct! At r = 3.0, f'(x*) = 2 - 3 = -1, triggering the first period-doubling bifurcation.",
+        "d": "At r = 4.0, the system is fully chaotic across [0, 1]."
       },
       "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "When r = 2.50, what value does the logistic map trajectory converge to (for x_0 in (0, 1))?",
+      "answers": {
+        "a": "0.00",
+        "b": "0.50",
+        "c": "0.60",
+        "d": "0.75"
+      },
+      "explanations": {
+        "a": "x* = 0 is unstable for r > 1.",
+        "b": "0.50 is the fixed point for r = 2.0, not r = 2.5.",
+        "c": "Correct! x* = (r - 1)/r = (2.5 - 1)/2.5 = 1.5 / 2.5 = 0.60.",
+        "d": "0.75 is the fixed point for r = 4.0, which is unstable."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Approximately at what value of r does the period-doubling cascade accumulate and chaos begin?",
+      "answers": {
+        "a": "r ≈ 2.50",
+        "b": "r ≈ 3.00",
+        "c": "r ≈ 3.57",
+        "d": "r ≈ 4.50"
+      },
+      "explanations": {
+        "a": "At r = 2.50, the system settles to a stable single equilibrium.",
+        "b": "At r = 3.00, only the first period-2 bifurcation occurs.",
+        "c": "Correct! The period-doubling cascade accumulates at r_infinity ≈ 3.5699457.",
+        "d": "For r > 4, trajectories escape outside [0, 1] and diverge to -infinity."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which property characterizes the chaotic regime of the logistic map (e.g., at r = 3.90)?",
+      "answers": {
+        "a": "All initial conditions converge to a single fixed point",
+        "b": "Sensitive dependence on initial conditions (nearby x_0 values diverge rapidly)",
+        "c": "The state x_n becomes negative after 10 iterations",
+        "d": "The trajectory always alternates between exactly two values"
+      },
+      "explanations": {
+        "a": "In chaos, trajectories do not settle to a fixed point.",
+        "b": "Correct! Even tiny differences in x_0 grow exponentially in the chaotic regime.",
+        "c": "For 0 <= r <= 4 and x_0 in [0, 1], x_n always remains in [0, 1].",
+        "d": "Alternating between two values describes a period-2 cycle (3 < r < 3.4495)."
+      },
+      "correctAnswer": "b",
       "difficulty": "beginner"
     }
   ]
