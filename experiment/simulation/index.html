@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bifurcation and Chaos in the Logistic Map | Virtual Lab</title>
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/main.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">VIRTUAL LABS · NONLINEAR DYNAMICS</div>
+
+  <h1>Bifurcation and Chaos in the Logistic Map</h1>
+
+  <p>
+    Explore how changing r moves the system from stability to chaos.
+  </p>
+</header>
+
+<main>
+
+  <div class="equation">
+    x<sub>n+1</sub> = r × x<sub>n</sub> × (1 − x<sub>n</sub>)
+  </div>
+
+  <div class="layout">
+
+    <aside class="control-column">
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Simulation Controls</h2>
+        </div>
+
+        <div class="panel-content">
+
+        <div class="control">
+          <div class="control-title">
+            <label for="rSlider">Growth parameter (r)</label>
+            <output id="rValue">3.70</output>
+          </div>
+
+          <input id="rSlider"
+                 type="range"
+                 min="0"
+                 max="4"
+                 step="0.01"
+                 value="3.70">
+
+          <small>Range: 0 to 4</small>
+        </div>
+
+        <div class="control">
+          <div class="control-title">
+            <label for="xSlider">Initial condition (x₀)</label>
+            <output id="xValue">0.50</output>
+          </div>
+
+          <input id="xSlider"
+                 type="range"
+                 min="0.01"
+                 max="0.99"
+                 step="0.01"
+                 value="0.50">
+        </div>
+
+        <div class="control">
+          <div class="control-title">
+            <label for="nSlider">Iterations</label>
+            <output id="nValue">120</output>
+          </div>
+
+          <input id="nSlider"
+                 type="range"
+                 min="20"
+                 max="300"
+                 step="10"
+                 value="120">
+        </div>
+
+        <div class="buttons">
+          <button id="runButton" class="primary" type="button">Run</button>
+
+          <button id="resetButton" type="button">Reset</button>
+        </div>
+
+        <div id="status" class="status" role="status">
+          Initializing simulation...
+        </div>
+
+        <small>
+          Adjust the sliders and select Run. Drag the 3D plot to rotate it; scroll to zoom.
+        </small>
+
+        </div>
+      </section>
+
+      <section class="panel addon-panel" aria-labelledby="addon-table-title">
+        <div class="panel-heading"><h2 id="addon-table-title">Iteration values</h2></div>
+        <div class="panel-content addon-table-wrap">
+          <table class="addon-table">
+            <thead><tr><th scope="col">Iteration n</th><th scope="col">State x<sub>n</sub></th></tr></thead>
+            <tbody id="addonIterationRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </aside>
+
+    <section>
+
+      <div class="panel">
+
+        <div class="panel-heading">
+          <h2 id="addonDiagramHeading">Interactive 3D Bifurcation Diagram</h2>
+          <div class="addon-view-switch" role="group" aria-label="Bifurcation diagram view">
+            <button class="addon-view-button" type="button" data-addon-view="3d" aria-pressed="true">3D view</button>
+            <button class="addon-view-button" type="button" data-addon-view="2d" aria-pressed="false">2D view</button>
+          </div>
+        </div>
+
+        <div class="viewer">
+          <canvas id="scene"
+                  aria-label="Interactive 3D logistic map visualization">
+          </canvas>
+
+          <canvas id="addonBifurcationCanvas" class="addon-two-d-canvas" hidden
+                  aria-label="Two-dimensional bifurcation diagram showing state x against parameter r">
+          </canvas>
+
+          <div class="overlay">
+            r: parameter · x: state · n: iteration
+          </div>
+        </div>
+
+      </div>
+
+      <div class="metrics">
+
+        <div class="metric">
+          <div class="metric-label">Last state xₙ</div>
+          <div class="metric-value" id="metricX">—</div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label">State range</div>
+          <div class="metric-value" id="metricRange">—</div>
+        </div>
+
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <h2>Selected Trajectory: xₙ vs Iteration</h2>
+        </div>
+
+        <div class="chart-content">
+          <canvas id="chart"
+                  aria-label="Graph of state x n against iteration">
+          </canvas>
+
+          <small class="muted">
+            Horizontal axis: iteration n ·
+            Vertical axis: state xₙ
+          </small>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <div class="addon-experiments-grid">
+    <section class="addon-section" aria-labelledby="addon-presets-title">
+      <div class="addon-section-heading">
+        <h2 id="addon-presets-title">Quick experiments</h2>
+        <p>Choose a value of r to explore a different behaviour.</p>
+      </div>
+      <div class="addon-presets">
+        <button class="addon-preset" type="button" data-addon-r="0.80">r = 0.80 <span>Stable zero</span></button>
+        <button class="addon-preset" type="button" data-addon-r="2.80">r = 2.80 <span>Stable equilibrium</span></button>
+        <button class="addon-preset" type="button" data-addon-r="3.20">r = 3.20 <span>Period 2</span></button>
+        <button class="addon-preset" type="button" data-addon-r="3.50">r = 3.50 <span>Period 4</span></button>
+        <button class="addon-preset" type="button" data-addon-r="3.90">r = 3.90 <span>Chaos</span></button>
+      </div>
+    </section>
+    <article class="info">
+      <h3>What to notice</h3>
+      <p>A single branch shows a stable state; splitting branches show period doubling; dense bands indicate chaos.</p>
+    </article>
+  </div>
+
+  <section class="addon-analysis-grid" aria-label="Dynamical analysis">
+    <article class="panel addon-panel">
+      <div class="panel-heading"><h2>System behaviour</h2></div>
+      <div class="panel-content">
+        <p id="addonBehaviourText" class="addon-copy" aria-live="polite"></p>
+      </div>
+    </article>
+    <article class="panel addon-panel">
+      <div class="panel-heading"><h2>Fixed points and stability</h2></div>
+      <div class="panel-content">
+        <p class="addon-copy">Fixed points are x* = 0 and x* = (r − 1)/r for r &gt; 1.</p>
+        <p id="addonFixedPointText" class="addon-copy" aria-live="polite"></p>
+        <p class="addon-copy muted">A fixed point is stable when |f′(x*)| &lt; 1.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="addon-learning" aria-label="Experiment guide">
+    <details class="panel addon-disclosure">
+      <summary>Aim</summary>
+      <div class="panel-content addon-copy">Explore how the logistic map’s long-term behaviour changes with growth parameter r and initial condition x₀.</div>
+    </details>
+    <details class="panel addon-disclosure">
+      <summary>Learning objectives</summary>
+      <div class="panel-content addon-copy">Calculate iterates, identify fixed points and stability, distinguish periodic from chaotic behaviour, and interpret a bifurcation diagram.</div>
+    </details>
+    <details class="panel addon-disclosure">
+      <summary>Theory</summary>
+      <div class="panel-content addon-copy">
+        <p>The map is x<sub>n+1</sub> = r x<sub>n</sub>(1 − x<sub>n</sub>), with 0 ≤ x ≤ 1 and 0 ≤ r ≤ 4. The zero fixed point is stable for 0 ≤ r &lt; 1; the nonzero point (r − 1)/r is stable for 1 &lt; r &lt; 3.</p>
+        <p>At r = 3, period doubling begins. Repeated doublings lead toward chaos near r ≈ 3.57; periodic windows also occur.</p>
+      </div>
+    </details>
+    <details class="panel addon-disclosure">
+      <summary>Procedure</summary>
+      <div class="panel-content addon-copy">Set r and x₀, choose an iteration count, then select Run. Compare the trajectory and iteration values with the 2D or 3D diagram. Try a preset and use Reset to restore the starting values.</div>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  Virtual Lab · Logistic Map
+</footer>
+
+
+<script type="module" src="js/main.js"></script>
+<script>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const isEmbedded = params.get("embedded") === "1" || window.self !== window.top;
+    if (!isEmbedded) return;
+
+    document.body.classList.add("is-embedded");
+
+    function notifyHeight() {
+      const height = document.documentElement.scrollHeight;
+      window.parent.postMessage({ type: "vl-sim-height", height }, "*");
+    }
+
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(notifyHeight);
+      observer.observe(document.body);
+    }
+    window.addEventListener("load", notifyHeight);
+    setTimeout(notifyHeight, 250);
+  })();
+</script>
+</body>
+</html>

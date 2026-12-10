@@ -1,0 +1,175 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "What type of equation is the logistic map x_{n+1} = r * x_n * (1 - x_n)?",
+      "answers": {
+        "a": "A linear differential equation",
+        "b": "A nonlinear discrete-time difference equation",
+        "c": "A partial differential equation",
+        "d": "A linear algebraic equation"
+      },
+      "explanations": {
+        "a": "Differential equations evolve in continuous time, whereas the logistic map steps in discrete iterations n.",
+        "b": "Correct! The x_n * (1 - x_n) term makes it quadratic (nonlinear), and n+1 denotes discrete time steps.",
+        "c": "The logistic map involves only a single discrete index n, not multiple continuous partial derivatives.",
+        "d": "It is a recurrence relation with a quadratic term, not a linear algebraic equation."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "For a 1D discrete map x_{n+1} = f(x_n), what condition defines a fixed point x*?",
+      "answers": {
+        "a": "f(x*) = 0",
+        "b": "f'(x*) = 0",
+        "c": "f(x*) = x*",
+        "d": "f(x*) = 1"
+      },
+      "explanations": {
+        "a": "f(x*) = 0 gives roots of f, not points that remain unchanged under iteration.",
+        "b": "f'(x*) = 0 gives critical points of f, not necessarily fixed points.",
+        "c": "Correct! At a fixed point, applying the map produces the exact same state x*.",
+        "d": "f(x*) = 1 only means the next state equals 1, regardless of x*."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "When is a fixed point x* of a smooth 1D map x_{n+1} = f(x_n) locally linearly stable?",
+      "answers": {
+        "a": "|f'(x*)| < 1",
+        "b": "|f'(x*)| > 1",
+        "c": "f(x*) > 1",
+        "d": "f'(x*) = 2"
+      },
+      "explanations": {
+        "a": "Correct! Small perturbations shrink by approximately |f'(x*)| each step when |f'(x*)| < 1.",
+        "b": "When |f'(x*)| > 1, small perturbations grow and the fixed point is unstable.",
+        "c": "The value of f(x*) itself equals x* at a fixed point and does not determine stability.",
+        "d": "A derivative of 2 implies perturbations double in magnitude each iteration, which is unstable."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "In the logistic map x_{n+1} = r * x_n * (1 - x_n), what is the derivative f'(x)?",
+      "answers": {
+        "a": "r * (1 - x)",
+        "b": "r * (1 - 2x)",
+        "c": "2 * r * x",
+        "d": "1 - 2x"
+      },
+      "explanations": {
+        "a": "This omits the product rule contribution from differentiating (1 - x).",
+        "b": "Correct! Since f(x) = r*x - r*x^2, its derivative is f'(x) = r - 2*r*x = r*(1 - 2x).",
+        "c": "This differentiates only the quadratic term without sign or linear term.",
+        "d": "The growth parameter r multiplies the entire expression."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "If x_0 = 0.5 and r = 2.0 in the logistic map, what is x_1?",
+      "answers": {
+        "a": "0.25",
+        "b": "0.50",
+        "c": "0.75",
+        "d": "1.00"
+      },
+      "explanations": {
+        "a": "0.5 * (1 - 0.5) = 0.25, which must still be multiplied by r = 2.0.",
+        "b": "Correct! x_1 = 2.0 * 0.5 * (1 - 0.5) = 0.50, showing x* = 0.5 is a fixed point for r = 2.",
+        "c": "2.0 * 0.5 * 0.5 equals 0.50, not 0.75.",
+        "d": "The maximum possible value of x*(1 - x) is 0.25, so 2.0 * 0.25 = 0.50."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "In the ecological interpretation of the logistic map x_{n+1} = r * x_n * (1 - x_n), what does x_n represent?",
+      "answers": {
+        "a": "The growth rate constant",
+        "b": "The total number of iterations elapsed",
+        "c": "The normalized population (between 0 and 1) at iteration n",
+        "d": "The step size of a differential equation solver"
+      },
+      "explanations": {
+        "a": "The growth parameter is represented by r, not x_n.",
+        "b": "The discrete iteration index is n, whereas x_n is the state value at step n.",
+        "c": "Correct! x_n in [0, 1] denotes the population normalized by the environment's carrying capacity at step n.",
+        "d": "The logistic map is a discrete-time difference equation without a continuous solver step size."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Why is the factor (1 - x_n) included in the logistic map x_{n+1} = r * x_n * (1 - x_n)?",
+      "answers": {
+        "a": "To account for limited resources that curb growth as population approaches carrying capacity",
+        "b": "To ensure the population grows exponentially without bound",
+        "c": "To convert the discrete map into a linear map",
+        "d": "To make x_n always equal to 1 after one iteration"
+      },
+      "explanations": {
+        "a": "Correct! As x_n approaches 1, (1 - x_n) approaches 0, modeling resource limitation and preventing unbounded growth.",
+        "b": "Unbounded exponential growth corresponds to x_{n+1} = r * x_n without the (1 - x_n) damping term.",
+        "c": "Multiplying x_n by (1 - x_n) introduces an x_n^2 term, making the map nonlinear.",
+        "d": "When x_n = 1, (1 - x_n) = 0, so the next state x_{n+1} drops to 0."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "For x_0 in [0, 1], what range of the parameter r guarantees that x_n remains within [0, 1] for all iterations n >= 0?",
+      "answers": {
+        "a": "0 <= r <= 1",
+        "b": "0 <= r <= 2",
+        "c": "1 <= r <= 3",
+        "d": "0 <= r <= 4"
+      },
+      "explanations": {
+        "a": "While [0, 1] is invariant for 0 <= r <= 1, higher values up to r = 4 also keep x_n inside [0, 1].",
+        "b": "Values between 2 and 4 still keep x_n within [0, 1] since the maximum of x*(1 - x) is 0.25.",
+        "c": "r can also lie in [0, 1) or (3, 4] without leaving [0, 1].",
+        "d": "Correct! Since the maximum of x*(1 - x) on [0, 1] is 0.25, 0 <= r <= 4 guarantees 0 <= r * x * (1 - x) <= 1."
+      },
+      "correctAnswer": "d",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What is the maximum value of the quadratic term x * (1 - x) on the interval [0, 1], and where does it occur?",
+      "answers": {
+        "a": "0.50 at x = 0.25",
+        "b": "0.25 at x = 0.50",
+        "c": "1.00 at x = 1.00",
+        "d": "0.25 at x = 0.25"
+      },
+      "explanations": {
+        "a": "At x = 0.25, x*(1 - x) = 0.25 * 0.75 = 0.1875, not 0.50.",
+        "b": "Correct! Setting the derivative 1 - 2x = 0 gives x = 0.50, where 0.50 * (1 - 0.50) = 0.25.",
+        "c": "At x = 1.00, x*(1 - x) = 1 * 0 = 0.",
+        "d": "The symmetry center of x*(1 - x) is x = 0.50, not x = 0.25."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Solving the fixed-point equation r * x* * (1 - x*) = x* for r > 0 yields which two fixed points?",
+      "answers": {
+        "a": "x* = 0 and x* = 1",
+        "b": "x* = 0.5 and x* = r",
+        "c": "x* = 0 and x* = (r - 1) / r",
+        "d": "x* = 1 / r and x* = (r + 1) / r"
+      },
+      "explanations": {
+        "a": "x* = 1 gives r * 1 * 0 = 0 != 1, so x = 1 is not a fixed point.",
+        "b": "x* = 0.5 is a fixed point only when r = 2, and x* = r exceeds 1 for r > 1.",
+        "c": "Correct! Factoring gives x* * (r - 1 - r * x*) = 0, which yields x* = 0 and x* = (r - 1) / r.",
+        "d": "Substituting 1/r or (r + 1)/r does not satisfy r * x* * (1 - x*) = x*."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    }
+  ]
+}

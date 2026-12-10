@@ -1,0 +1,175 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "For what range of the growth parameter r does the logistic map converge to the extinction fixed point x* = 0 (for x_0 in (0, 1))?",
+      "answers": {
+        "a": "0 <= r < 1",
+        "b": "1 < r < 3",
+        "c": "3 < r < 3.57",
+        "d": "r > 3.57"
+      },
+      "explanations": {
+        "a": "Correct! Since f'(0) = r, the zero fixed point is stable when 0 <= r < 1.",
+        "b": "For 1 < r < 3, x* = 0 becomes unstable and trajectories converge to (r - 1)/r.",
+        "c": "This range corresponds to period-doubling cycles.",
+        "d": "This is the chaotic regime with periodic windows."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "At what value of r does the non-zero fixed point x* = (r - 1)/r lose stability and undergo the first period-doubling bifurcation?",
+      "answers": {
+        "a": "r = 1.0",
+        "b": "r = 2.0",
+        "c": "r = 3.0",
+        "d": "r = 4.0"
+      },
+      "explanations": {
+        "a": "At r = 1.0, the non-zero fixed point emerges from x = 0 via a transcritical bifurcation.",
+        "b": "At r = 2.0, f'(x*) = 2 - r = 0, so x* = 0.5 is superstable.",
+        "c": "Correct! At r = 3.0, f'(x*) = 2 - 3 = -1, triggering the first period-doubling bifurcation.",
+        "d": "At r = 4.0, the system is fully chaotic across [0, 1]."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "When r = 2.50, what value does the logistic map trajectory converge to (for x_0 in (0, 1))?",
+      "answers": {
+        "a": "0.00",
+        "b": "0.50",
+        "c": "0.60",
+        "d": "0.75"
+      },
+      "explanations": {
+        "a": "x* = 0 is unstable for r > 1.",
+        "b": "0.50 is the fixed point for r = 2.0, not r = 2.5.",
+        "c": "Correct! x* = (r - 1)/r = (2.5 - 1)/2.5 = 1.5 / 2.5 = 0.60.",
+        "d": "0.75 is the fixed point for r = 4.0, which is unstable."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Approximately at what value of r does the period-doubling cascade accumulate and chaos begin?",
+      "answers": {
+        "a": "r ≈ 2.50",
+        "b": "r ≈ 3.00",
+        "c": "r ≈ 3.57",
+        "d": "r ≈ 4.50"
+      },
+      "explanations": {
+        "a": "At r = 2.50, the system settles to a stable single equilibrium.",
+        "b": "At r = 3.00, only the first period-2 bifurcation occurs.",
+        "c": "Correct! The period-doubling cascade accumulates at r_infinity ≈ 3.5699457.",
+        "d": "For r > 4, trajectories escape outside [0, 1] and diverge to -infinity."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which property characterizes the chaotic regime of the logistic map (e.g., at r = 3.90)?",
+      "answers": {
+        "a": "All initial conditions converge to a single fixed point",
+        "b": "Sensitive dependence on initial conditions (nearby x_0 values diverge rapidly)",
+        "c": "The state x_n becomes negative after 10 iterations",
+        "d": "The trajectory always alternates between exactly two values"
+      },
+      "explanations": {
+        "a": "In chaos, trajectories do not settle to a fixed point.",
+        "b": "Correct! Even tiny differences in x_0 grow exponentially in the chaotic regime.",
+        "c": "For 0 <= r <= 4 and x_0 in [0, 1], x_n always remains in [0, 1].",
+        "d": "Alternating between two values describes a period-2 cycle (3 < r < 3.4495)."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "For the non-zero fixed point x* = (r - 1)/r of the logistic map, what is the stability multiplier f'(x*)?",
+      "answers": {
+        "a": "r - 1",
+        "b": "r * (1 - 2r)",
+        "c": "1 - r",
+        "d": "2 - r"
+      },
+      "explanations": {
+        "a": "r - 1 is the numerator of x*, not the derivative at x*.",
+        "b": "Substituting x* = (r - 1)/r into r*(1 - 2x) simplifies linearly rather than staying quadratic in r.",
+        "c": "1 - r omits the factor of 2 from differentiating x^2.",
+        "d": "Correct! f'(x*) = r * (1 - 2*(r - 1)/r) = r - 2*(r - 1) = 2 - r."
+      },
+      "correctAnswer": "d",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "At which value of r is the non-zero fixed point x* = (r - 1)/r superstable (f'(x*) = 0)?",
+      "answers": {
+        "a": "r = 1.0",
+        "b": "r = 2.0",
+        "c": "r = 3.0",
+        "d": "r = 3.5"
+      },
+      "explanations": {
+        "a": "At r = 1.0, x* = 0 and f'(x*) = 2 - 1 = 1 (marginal stability).",
+        "b": "Correct! At r = 2.0, x* = 0.5 and f'(0.5) = 2 - 2.0 = 0, giving superstable convergence.",
+        "c": "At r = 3.0, f'(x*) = 2 - 3 = -1, where the fixed point loses stability.",
+        "d": "At r = 3.5, the fixed point is unstable and the system exhibits a period-4 cycle."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "When r = 3.20 in the simulation, what long-term behaviour does the logistic map trajectory exhibit?",
+      "answers": {
+        "a": "A stable period-2 cycle oscillating between two values",
+        "b": "Decay to the extinction equilibrium x* = 0",
+        "c": "Convergence to a single non-zero fixed point",
+        "d": "Fully developed chaos filling [0, 1]"
+      },
+      "explanations": {
+        "a": "Correct! Since 3 < 3.20 < 1 + sqrt(6) ≈ 3.4495, the system settles into a stable period-2 oscillation.",
+        "b": "Decay to x* = 0 only occurs for 0 <= r <= 1.",
+        "c": "Single-point convergence occurs for 1 < r < 3; at r = 3.20 that fixed point is unstable.",
+        "d": "Chaos begins only after the accumulation point r_infinity ≈ 3.5699."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What does the Feigenbaum constant delta ≈ 4.6692 represent in the logistic map bifurcation diagram?",
+      "answers": {
+        "a": "The maximum value of r before trajectories escape [0, 1]",
+        "b": "The exact value of r where chaos first appears",
+        "c": "The equilibrium value x* at r = 4",
+        "d": "The limiting ratio of successive parameter-interval widths between period-doubling bifurcations"
+      },
+      "explanations": {
+        "a": "The upper bound for trajectories remaining in [0, 1] is r = 4, not 4.6692.",
+        "b": "Chaos begins near r_infinity ≈ 3.5699, whereas delta ≈ 4.6692 is a universal scaling ratio.",
+        "c": "At r = 4, the non-zero fixed point is x* = 0.75 (and it is unstable).",
+        "d": "Correct! Delta = lim (r_k - r_{k-1}) / (r_{k+1} - r_k) ≈ 4.6692 characterizes the universal rate of period-doubling."
+      },
+      "correctAnswer": "d",
+      "difficulty": "advanced"
+    },
+    {
+      "question": "Which statement best describes the bifurcation diagram in the parameter range 3.5699 < r <= 4?",
+      "answers": {
+        "a": "All values of r in this range produce a stable period-4 orbit",
+        "b": "Trajectories always diverge to infinity regardless of x_0",
+        "c": "Predominantly chaotic behaviour is interspersed with periodic windows (such as period-3 near r ≈ 3.8284)",
+        "d": "The fixed point x* = (r - 1)/r regains stability throughout this interval"
+      },
+      "explanations": {
+        "a": "Period-4 exists for 3.4495 < r < 3.5441, before chaos begins.",
+        "b": "For 0 <= r <= 4 and x_0 in [0, 1], iterates remain bounded inside [0, 1].",
+        "c": "Correct! Beyond r_infinity ≈ 3.5699, chaotic bands alternate with narrow periodic windows like the period-3 window around r ≈ 3.8284.",
+        "d": "For r > 3, f'(x*) = 2 - r < -1, so x* = (r - 1)/r remains unstable for all r in (3, 4]."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    }
+  ]
+}

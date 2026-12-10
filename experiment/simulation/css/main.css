@@ -1,0 +1,207 @@
+.addon-view-switch {
+  display: flex;
+  gap: 6px;
+}
+
+.addon-view-button,
+.addon-preset {
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: #234f7a;
+  background: #eef3f8;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.addon-view-button[aria-pressed="true"],
+.addon-preset:hover {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #ffffff;
+}
+
+.addon-preset:hover span {
+  color: #fff3eb;
+}
+
+.viewer #addonBifurcationCanvas {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #050d18;
+}
+
+.viewer canvas[hidden] {
+  display: none !important;
+}
+
+.viewer[data-addon-mode="2d"] .overlay {
+  display: none;
+}
+
+.addon-section,
+.addon-analysis-grid,
+.addon-learning,
+.addon-panel {
+  margin-top: 20px;
+}
+
+.control-column > .addon-panel {
+  margin-top: 0;
+}
+
+@media (min-width: 851px) {
+  .control-column {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+
+  .control-column > .addon-panel {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .control-column > .addon-panel .addon-table-wrap {
+    flex: 1 1 0;
+    max-height: none;
+    min-height: 0;
+  }
+}
+
+.addon-experiments-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+  gap: 14px;
+  align-items: stretch;
+  margin-top: 20px;
+}
+
+.addon-experiments-grid > .addon-section {
+  margin-top: 0;
+}
+
+.addon-section-heading {
+  margin-bottom: 10px;
+}
+
+.addon-section-heading h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  color: #234f7a;
+}
+
+.addon-section-heading p,
+.addon-copy {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.addon-section-heading p,
+.addon-copy:last-child {
+  margin-bottom: 0;
+}
+
+.addon-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.addon-preset {
+  min-width: 125px;
+  text-align: left;
+}
+
+.addon-preset span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.addon-analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.addon-analysis-grid .addon-panel {
+  margin-top: 0;
+}
+
+.addon-analysis-grid .panel-content p + p {
+  margin-top: 9px;
+}
+
+.addon-table-wrap {
+  max-height: 300px;
+  overflow: auto;
+}
+
+.addon-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.addon-table th,
+.addon-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.addon-table th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  color: #234f7a;
+}
+
+.addon-learning {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.addon-disclosure {
+  margin: 0;
+}
+
+.addon-disclosure summary {
+  padding: 14px 16px;
+  cursor: pointer;
+  font-weight: 700;
+  color: #234f7a;
+}
+
+.addon-disclosure[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.addon-disclosure .panel-content {
+  padding: 14px 16px;
+}
+
+@media (max-width: 600px) {
+  .addon-experiments-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .addon-view-switch {
+    margin-top: 10px;
+  }
+
+  .addon-preset {
+    flex: 1 1 125px;
+  }
+}
